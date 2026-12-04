@@ -62,7 +62,7 @@ export default function AggregateAccessLookupView({ theme = 'light', onShowToast
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText().then((text) => {
           if (text) {
-            setStartDateInput(text);
+            setStartDate(text);
             setStartDateWasCopied(false);
             if (onShowToast) onShowToast('Pasted into Start Date');
           }
@@ -79,7 +79,7 @@ export default function AggregateAccessLookupView({ theme = 'light', onShowToast
       if (navigator.clipboard && navigator.clipboard.readText) {
         navigator.clipboard.readText().then((text) => {
           if (text) {
-            setEndDateInput(text);
+            setEndDate(text);
             setEndDateWasCopied(false);
             if (onShowToast) onShowToast('Pasted into End Date');
           }

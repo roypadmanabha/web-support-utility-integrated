@@ -1230,6 +1230,7 @@ export default function App() {
     if (e) e.preventDefault();
     if (isSnBuffering) return;
 
+    const rawInput = snLookupInput.trim();
     const formatError = "A Product Key should be 25 char alphanumeric or a Serial Number would be 10 digit numeric. The input you gave matches neither.";
 
     if (!rawInput) {
