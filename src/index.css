@@ -1,0 +1,1718 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=League+Spartan:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/avenir-lt-pro');
+
+@font-face {
+  font-family: 'Avenir LT Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Avenir LT Pro 55 Roman'), local('Avenir LT Pro'), local('Avenir Next'), local('Avenir'), url('https://fonts.cdnfonts.com/s/36611/AvenirLTProRoman.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir LT Pro';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Avenir LT Pro 65 Medium'), local('Avenir LT Pro Medium'), url('https://fonts.cdnfonts.com/s/36611/AvenirLTProMedium.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Avenir LT Pro';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Avenir LT Pro 85 Heavy'), local('Avenir LT Pro Bold'), local('Avenir Next Bold'), url('https://fonts.cdnfonts.com/s/36611/AvenirLTProHeavy.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clarivate';
+  src: local('Clarivate Regular'), local('Clarivate'), local('Clarivate-Regular');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --brand-purple: #5E33BF;
+  --brand-light: #F0F0EB;
+  --brand-black: #000000;
+
+  --bg-primary: var(--brand-light);
+  --text-primary: var(--brand-black);
+  --accent-purple: var(--brand-purple);
+
+  /* Exact Clarivate Typeface Matching Stack (Single-story geometric 'a' & 'g', Futura geometry) */
+  --font-clarivate: 'Clarivate', 'Clarivate Regular', 'Montserrat', 'Outfit', 'League Spartan', 'Futura', 'Century Gothic', -apple-system, sans-serif;
+
+  /* Avenir LT Pro typography for menu texts (cross-platform with webfont) */
+  --font-avenir: 'Avenir LT Pro', 'Avenir Pro', 'Avenir Next', 'Avenir', 'Nunito Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #F0F0EB;
+  color: #000000;
+  font-family: var(--font-clarivate);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: auto;
+}
+
+/* Scrollbar styling using brand colors */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F0EB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5E33BF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+
+/* Desktop Container width requirement - fluid across all laptops & monitors */
+.wsu-layout {
+  min-width: 1000px;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F0F0EB;
+  font-family: var(--font-clarivate);
+  box-sizing: border-box;
+}
+
+/* Header Navbar: CSS Grid layout ensures left, center, and right NEVER collide */
+.wsu-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 58px;
+  background-color: #F0F0EB;
+  color: #000000;
+  display: grid;
+  grid-template-columns: minmax(auto, 1fr) auto minmax(auto, 1fr);
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #5E33BF;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wsu-header-left {
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.wsu-header-center {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.wsu-header-right {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.79rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.wsu-header-logo-container {
+  background-color: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  border: none;
+}
+
+.wsu-header-logo {
+  height: 32px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.wsu-header-title {
+  font-size: 1.03rem;
+  font-weight: 400;
+  color: #000000;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.wsu-header-badge {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  font-size: 0.64rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+
+.wsu-header-user-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+
+.wsu-header-user {
+  font-weight: 400;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.wsu-header-user-email {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.wsu-header-user-email:hover {
+  text-decoration: underline;
+}
+
+/* Custom interactive hover tooltip for full email visibility */
+.wsu-header-user-email[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background-color: #000000;
+  color: #F0F0EB;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 400;
+  white-space: nowrap;
+  z-index: 1000;
+  border: 1px solid #5E33BF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  line-height: 1.25;
+}
+
+.wsu-header-user-email[data-tooltip]:hover::before {
+  content: '';
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 14px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent #5E33BF transparent;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .wsu-header-user-email[data-tooltip]:hover::after {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border-color: #5E33BF !important;
+  box-shadow: 0 4px 16px rgba(94, 51, 191, 0.4) !important;
+}
+
+[data-theme="dark"] .wsu-header-user-email[data-tooltip]:hover::before {
+  border-color: transparent transparent #5E33BF transparent !important;
+}
+
+.wsu-header-session-timer {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #5E33BF;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .wsu-header-session-timer {
+  color: #5E33BF;
+}
+
+.wsu-header-link {
+  color: #5E33BF;
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.wsu-header-link:hover {
+  color: #000000;
+}
+
+/* Main Body Layout */
+.wsu-body {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar Navigation */
+.wsu-sidebar {
+  width: 250px;
+  background-color: #F0F0EB;
+  border-right: 1px solid #5E33BF;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-shrink: 0;
+  font-family: var(--font-avenir) !important;
+}
+
+.wsu-sidebar *,
+.wsu-sidebar button,
+.wsu-sidebar span,
+.wsu-sidebar div {
+  font-family: var(--font-avenir) !important;
+}
+
+.wsu-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-avenir) !important;
+}
+
+.wsu-sidebar-heading {
+  font-family: var(--font-avenir) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5E33BF;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-bottom: 1px solid #5E33BF;
+  margin-bottom: 2px;
+}
+
+.wsu-sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 0.79rem;
+  color: #000000;
+  background-color: transparent;
+  border: 0.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-avenir) !important;
+  transition: all 0.15s ease;
+}
+
+.wsu-sidebar-item span {
+  font-family: var(--font-avenir) !important;
+}
+
+.wsu-sidebar-item:hover {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  border-color: #000000;
+  font-family: var(--font-avenir) !important;
+}
+
+.wsu-sidebar-item.active {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  font-weight: 400;
+  border-color: #000000;
+  font-family: var(--font-avenir) !important;
+}
+
+/* Main Content Area - All content inside the right part of the menu across SN Lookup and WSU page */
+.wsu-content {
+  flex: 1;
+  padding: 24px 32px;
+  background-color: #F0F0EB;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-x: auto;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.wsu-content *,
+.wsu-content input,
+.wsu-content button,
+.wsu-content select,
+.wsu-content textarea,
+.wsu-content table,
+.wsu-content th,
+.wsu-content td,
+.wsu-content label,
+.wsu-content p,
+.wsu-content span,
+.wsu-content h1,
+.wsu-content h2,
+.wsu-content h3,
+.wsu-content h4,
+.wsu-content strong {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Cards & Sections */
+.wsu-card {
+  background-color: #F0F0EB;
+  border: 1px solid #5E33BF;
+  border-radius: 6px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.wsu-card-title {
+  font-size: 1.18rem;
+  font-weight: 400;
+  color: #5E33BF;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #5E33BF;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+/* Form inputs & buttons */
+.wsu-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin-bottom: 16px;
+}
+
+.wsu-form-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 780px;
+  margin-bottom: 16px;
+}
+
+.wsu-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wsu-label {
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: #000000;
+}
+
+.wsu-input-group .wsu-label {
+  font-weight: 700;
+}
+
+.wsu-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 0.5px solid #000000;
+  background-color: #F0F0EB;
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wsu-input-wrapper:focus-within {
+  border-color: #5E33BF;
+  box-shadow: 0 0 0 0.5px #5E33BF;
+}
+
+.wsu-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: #000000;
+  font-family: inherit;
+  font-size: 0.80rem;
+  outline: none;
+}
+
+.wsu-action-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 3px;
+  flex-shrink: 0;
+}
+
+.wsu-action-btn {
+  padding: 2px 6px;
+  height: 20px;
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  border: 0.5px solid #000000;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, background-color 0.15s;
+}
+
+.wsu-action-btn:hover {
+  background-color: #000000;
+  color: #F0F0EB;
+}
+
+.wsu-action-btn-clear {
+  background-color: #F0F0EB;
+  color: #000000;
+  border: 0.5px solid #000000;
+}
+
+.wsu-action-btn-clear:hover {
+  background-color: #000000;
+  color: #F0F0EB;
+}
+
+/* Recent Searches Autocomplete Dropdown */
+.wsu-history-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background-color: #F0F0EB;
+  border: 1px solid #5E33BF;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.wsu-history-header {
+  padding: 5px 12px;
+  font-size: 0.63rem;
+  color: #5E33BF;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  border-bottom: 0.5px solid #5E33BF;
+  background-color: #F0F0EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wsu-history-clear-all-btn {
+  background: none;
+  border: none;
+  color: #5E33BF;
+  font-size: 0.62rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 4px;
+  font-family: inherit;
+  text-transform: none;
+  border-radius: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.wsu-history-clear-all-btn:hover {
+  opacity: 0.7;
+}
+
+.wsu-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 12px;
+  background-color: transparent;
+  border-bottom: 0.5px solid rgba(94, 51, 191, 0.18);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.81rem;
+  color: #000000;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.wsu-history-item:last-child {
+  border-bottom: none;
+}
+
+.wsu-history-item:hover {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+}
+
+.wsu-history-item-content {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.wsu-history-icon {
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  color: #5E33BF;
+}
+
+.wsu-history-item:hover .wsu-history-icon {
+  color: #F0F0EB;
+}
+
+.wsu-history-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.wsu-history-item-del-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #5E33BF;
+  border-radius: 3px;
+  color: #5E33BF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.wsu-history-item:hover .wsu-history-item-del-btn {
+  color: #F0F0EB;
+  border-color: #F0F0EB;
+}
+
+.wsu-history-item:hover .wsu-history-item-del-btn:hover {
+  background-color: #000000;
+  color: #F0F0EB;
+  border-color: #000000;
+}
+
+.wsu-btn-primary {
+  padding: 8px 18px;
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  border: 0.5px solid #000000;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.wsu-btn-primary:hover {
+  background-color: #000000;
+  color: #F0F0EB;
+}
+
+/* Buffering Spinner Animations for Serial Number Lookup */
+.wsu-btn-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #F0F0EB;
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: wsu-spin 0.75s linear infinite;
+  vertical-align: middle;
+}
+
+.wsu-buffering-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #F0F0EB;
+  border-top-color: #5E33BF;
+  border-radius: 50%;
+  animation: wsu-spin 0.75s linear infinite;
+}
+
+@keyframes wsu-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.wsu-buffering-card {
+  border: 1px dashed #5E33BF;
+  background-color: #F0F0EB;
+}
+
+.wsu-btn-secondary {
+  padding: 8px 16px;
+  background-color: #F0F0EB;
+  color: #000000;
+  border: 0.5px solid #000000;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.wsu-btn-secondary:hover {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+}
+
+/* Tables (No background color change on row hover) */
+.wsu-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #5E33BF;
+  border-radius: 4px;
+}
+
+.wsu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  text-align: left;
+  background-color: #F0F0EB;
+  font-family: inherit;
+}
+
+.wsu-table th {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  padding: 10px 12px;
+  font-weight: 400;
+  border-bottom: 2px solid #000000;
+  border-right: 1px solid #000000;
+  white-space: nowrap;
+}
+
+.wsu-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #5E33BF;
+  border-right: 1px solid #5E33BF;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.wsu-table tr {
+  background-color: #F0F0EB;
+}
+
+/* Copy cell button */
+.wsu-copy-cell-btn {
+  background: none;
+  border: none;
+  color: #5E33BF;
+  cursor: pointer;
+  margin-left: 6px;
+  padding: 2px 4px;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.wsu-copy-cell-btn:hover {
+  color: #000000;
+}
+
+/* Radio Group */
+.wsu-radio-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 0.79rem;
+  color: #000000;
+}
+
+.wsu-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Toast Message */
+.wsu-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  border: 2px solid #000000;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Component Classes for Light/Dark Theme Consistency */
+.wsu-form-box {
+  background-color: #F0F0EB;
+  border: 1px solid #5E33BF;
+  color: #000000;
+}
+
+.wsu-result-box {
+  background-color: #F0F0EB;
+  border: 1px solid #5E33BF;
+  color: #000000;
+}
+
+.wsu-alert-notes {
+  background-color: lightgrey;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+.wsu-warning-box {
+  background-color: #F0F0EB;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+.wsu-strip-box {
+  background-color: #F0F0EB;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+.wsu-select {
+  padding: 6px 12px;
+  border: 0.5px solid #000000;
+  background-color: #F0F0EB;
+  color: #000000;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.wsu-input::placeholder {
+  color: #666666;
+  opacity: 0.8;
+}
+
+/* Sun/Moon Tiny Theme Toggle Button in top right header */
+.wsu-theme-toggle {
+  background-color: transparent;
+  border: 1.5px solid #5E33BF;
+  color: inherit;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.wsu-theme-toggle:hover {
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  transform: scale(1.12);
+}
+
+/* ==========================================================================
+   DARK MODE OVERRIDES ([data-theme="dark"])
+   Background: ORIGINAL BLACK (#000000)
+   Text: Warm Off-white (#F0F0EB)
+   Brand Purple: #5E33BF
+   ========================================================================== */
+
+[data-theme="dark"],
+[data-theme="dark"] body,
+[data-theme="dark"] .wsu-layout,
+[data-theme="dark"] .wsu-header,
+[data-theme="dark"] .wsu-sidebar,
+[data-theme="dark"] .wsu-content,
+[data-theme="dark"] .wsu-card {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-header-logo {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .wsu-header {
+  border-bottom-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-sidebar {
+  border-right-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-card {
+  border-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-header-title,
+[data-theme="dark"] .wsu-header-user,
+[data-theme="dark"] .wsu-sidebar-item,
+[data-theme="dark"] .wsu-label,
+[data-theme="dark"] .wsu-card-title span,
+[data-theme="dark"] .wsu-radio-group,
+[data-theme="dark"] .wsu-radio-label,
+[data-theme="dark"] .wsu-radio-label span,
+[data-theme="dark"] .wsu-note-text,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] strong {
+  color: #F0F0EB !important;
+}
+
+.wsu-note-text {
+  color: #5E33BF;
+}
+
+[data-theme="dark"] .wsu-header-link {
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-header-link:hover {
+  color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-sidebar-item:hover,
+[data-theme="dark"] .wsu-sidebar-item.active {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border-color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-input-wrapper {
+  background-color: #000000 !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-input {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-input::placeholder {
+  color: #A0A0A0 !important;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .wsu-btn-primary {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-btn-primary:hover {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-action-btn {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-action-btn:hover {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-action-btn-clear {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-action-btn-clear:hover {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+}
+
+/* Dark theme overrides for history dropdown */
+[data-theme="dark"] .wsu-history-dropdown {
+  background-color: #000000 !important;
+  border-color: #5E33BF !important;
+  box-shadow: 0 6px 20px rgba(94, 51, 191, 0.25) !important;
+}
+
+[data-theme="dark"] .wsu-history-header {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border-bottom-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-history-clear-all-btn {
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-history-clear-all-btn:hover {
+  color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-history-item {
+  color: #F0F0EB !important;
+  background-color: #000000 !important;
+  border-bottom-color: rgba(94, 51, 191, 0.3) !important;
+}
+
+[data-theme="dark"] .wsu-history-item:hover {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-history-icon {
+  color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-history-item:hover .wsu-history-icon {
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-history-item-del-btn {
+  color: #F0F0EB !important;
+  border-color: #5E33BF !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] .wsu-history-item:hover .wsu-history-item-del-btn {
+  color: #F0F0EB !important;
+  border-color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-history-item:hover .wsu-history-item-del-btn:hover {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border-color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-btn-secondary {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-btn-secondary:hover {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-form-box,
+[data-theme="dark"] .wsu-result-box {
+  background-color: #000000 !important;
+  border-color: #5E33BF !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-alert-notes,
+[data-theme="dark"] .wsu-warning-box,
+[data-theme="dark"] .wsu-strip-box {
+  background-color: #000000 !important;
+  border-color: #F0F0EB !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] .wsu-buffering-card {
+  background-color: #000000 !important;
+  border-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-buffering-spinner {
+  border-color: #000000 !important;
+  border-top-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-table-container,
+[data-theme="dark"] .wsu-table,
+[data-theme="dark"] .wsu-table tr {
+  background-color: #000000 !important;
+}
+
+[data-theme="dark"] .wsu-table td {
+  color: #F0F0EB !important;
+  border-bottom-color: #5E33BF !important;
+  border-right-color: #5E33BF !important;
+}
+
+[data-theme="dark"] .wsu-table th {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border-bottom: 2px solid #F0F0EB !important;
+  border-right: 1px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] select,
+[data-theme="dark"] .wsu-select {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+  border: 0.5px solid #F0F0EB !important;
+}
+
+[data-theme="dark"] select option {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] input[type="radio"] {
+  accent-color: #5E33BF;
+}
+
+/* Force dark mode for inline background-color: #F0F0EB and lightgrey elements */
+[data-theme="dark"] [style*="background-color: #F0F0EB"],
+[data-theme="dark"] [style*="background-color:#F0F0EB"],
+[data-theme="dark"] [style*="240, 240, 235"],
+[data-theme="dark"] [style*="F0F0EB"],
+[data-theme="dark"] [style*="lightgrey"] {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] [style*="color: #000000"],
+[data-theme="dark"] [style*="color: '#000000'"],
+[data-theme="dark"] [style*="color:#000000"],
+[data-theme="dark"] [style*="color: #5E33BF"],
+[data-theme="dark"] [style*="color: '#5E33BF'"],
+[data-theme="dark"] [style*="color:#5E33BF"],
+[data-theme="dark"] [style*="rgb(0, 0, 0)"],
+[data-theme="dark"] [style*="rgb(94, 51, 191)"] {
+  color: #F0F0EB !important;
+}
+
+[data-theme="dark"] [style*="border: 0.5px solid #000000"],
+[data-theme="dark"] [style*="border: 0.5px solid black"],
+[data-theme="dark"] [style*="border: 2px solid #000000"],
+[data-theme="dark"] [style*="border: 2px solid black"],
+[data-theme="dark"] [style*="border-top: 2px dashed #000000"] {
+  border-color: #F0F0EB !important;
+}
+
+/* Universal constraint: All buttons and inputs must have border size <= 0.5px */
+.wsu-input-wrapper,
+.wsu-select {
+  border-width: 0.5px !important;
+  border-radius: 2px !important;
+}
+
+.wsu-btn-primary,
+.wsu-btn-secondary,
+button.wsu-btn-primary,
+button.wsu-btn-secondary {
+  border-width: 0.5px !important;
+  border-radius: 4px !important;
+}
+
+/* Site Admin Copy Buttons: Purple bg, White text, 50% opacity on hover in both light & dark modes */
+.wsu-copy-btn,
+[data-theme="dark"] .wsu-copy-btn {
+  background-color: #5E33BF !important;
+  color: #FFFFFF !important;
+  border: 1px solid #5E33BF !important;
+  border-radius: 2px !important;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.wsu-copy-btn:hover,
+[data-theme="dark"] .wsu-copy-btn:hover {
+  opacity: 0.5 !important;
+}
+
+.wsu-copy-btn span,
+[data-theme="dark"] .wsu-copy-btn span {
+  color: #FFFFFF !important;
+}
+
+/* =========================================================================
+   SIMPLE MINIMALIST LOGIN (MATCHING USER DEMO EXACTLY)
+   ========================================================================= */
+.wsu-simple-login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #F0F0EB;
+  padding: 24px;
+  position: relative;
+  font-family: var(--font-clarivate);
+  box-sizing: border-box;
+}
+
+.wsu-login-notice {
+  text-align: center;
+  margin-bottom: 28px;
+  width: auto;
+  max-width: 100%;
+  font-family: var(--font-clarivate);
+  font-size: 0.88rem;
+  color: #000000;
+  line-height: 1.6;
+}
+
+.wsu-login-notice p {
+  margin: 0;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.wsu-login-mail-link {
+  color: #0066cc !important;
+  text-decoration: underline;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.wsu-login-mail-link:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.wsu-simple-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #F0F0EB;
+  border: 1.5px solid #5E33BF;
+  border-radius: 8px;
+  padding: 40px 36px 32px 36px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.wsu-simple-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.wsu-simple-logo {
+  height: 48px;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.wsu-simple-error {
+  background-color: #F0F0EB;
+  border: 1px solid #5E33BF;
+  color: #000000;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.wsu-simple-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wsu-simple-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.wsu-simple-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.wsu-simple-input {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #000000 !important;
+  border-radius: 0 !important;
+  padding: 6px 0 !important;
+  font-size: 0.98rem !important;
+  color: #000000 !important;
+  font-family: inherit !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s;
+}
+
+.wsu-simple-input:focus {
+  border-bottom: 1.5px solid #5E33BF !important;
+}
+
+.wsu-simple-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.15s;
+}
+
+.wsu-simple-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.wsu-password-input-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.wsu-password-input-row .wsu-simple-input {
+  padding-right: 30px !important;
+}
+
+.wsu-password-toggle-btn {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  margin: 0;
+  cursor: pointer;
+  color: #5E33BF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: color 0.15s ease, opacity 0.15s;
+}
+
+.wsu-password-toggle-btn:hover {
+  color: #000000;
+  opacity: 0.8;
+}
+
+[data-theme="dark"] .wsu-password-toggle-btn {
+  color: #5E33BF;
+}
+
+[data-theme="dark"] .wsu-password-toggle-btn:hover {
+  color: #F0F0EB;
+}
+
+/* Disable drag and selection on logos */
+.wsu-simple-logo,
+.wsu-header-logo {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wsu-simple-submit-btn {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px 0;
+  background-color: #5E33BF;
+  color: #F0F0EB;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wsu-simple-submit-btn:hover {
+  background-color: #000000;
+  color: #F0F0EB;
+}
+
+.wsu-simple-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px dashed #5E33BF;
+  margin: 28px 0 20px 0;
+}
+
+.wsu-simple-bottom {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wsu-simple-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.2px;
+}
+
+.wsu-simple-subtext {
+  font-size: 0.72rem;
+  color: #000000;
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   LOGIN SCREEN: STRICTLY AND ONLY LIGHT MODE (NO DARK THEME EVER)
+   ========================================================================= */
+.wsu-layout[data-theme="light"],
+[data-theme="dark"] .wsu-layout[data-theme="light"] {
+  background-color: #F0F0EB !important;
+  color: #000000 !important;
+}
+
+.wsu-simple-login-wrapper,
+[data-theme="dark"] .wsu-simple-login-wrapper,
+.wsu-layout[data-theme="light"] .wsu-simple-login-wrapper {
+  background-color: #F0F0EB !important;
+  color: #000000 !important;
+}
+
+.wsu-simple-card,
+[data-theme="dark"] .wsu-simple-card,
+.wsu-layout[data-theme="light"] .wsu-simple-card {
+  background-color: #F0F0EB !important;
+  color: #000000 !important;
+  border: 1.5px solid #5E33BF !important;
+}
+
+.wsu-simple-label,
+[data-theme="dark"] .wsu-simple-label,
+.wsu-simple-title,
+[data-theme="dark"] .wsu-simple-title,
+.wsu-simple-subtext,
+[data-theme="dark"] .wsu-simple-subtext {
+  color: #000000 !important;
+}
+
+.wsu-simple-input,
+[data-theme="dark"] .wsu-simple-input {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #000000 !important;
+  color: #000000 !important;
+}
+
+.wsu-simple-input:focus,
+[data-theme="dark"] .wsu-simple-input:focus {
+  border-bottom: 1.5px solid #5E33BF !important;
+}
+
+.wsu-simple-submit-btn,
+[data-theme="dark"] .wsu-simple-submit-btn {
+  background-color: #5E33BF !important;
+  color: #F0F0EB !important;
+  border: 1px solid #000000 !important;
+}
+
+.wsu-simple-submit-btn:hover,
+[data-theme="dark"] .wsu-simple-submit-btn:hover {
+  background-color: #000000 !important;
+  color: #F0F0EB !important;
+}
+
+.wsu-simple-error,
+[data-theme="dark"] .wsu-simple-error {
+  background-color: #F0F0EB !important;
+  border-color: #5E33BF !important;
+  color: #000000 !important;
+}
+
+.wsu-password-toggle-btn,
+[data-theme="dark"] .wsu-password-toggle-btn {
+  color: #5E33BF !important;
+}
+
+.wsu-password-toggle-btn:hover,
+[data-theme="dark"] .wsu-password-toggle-btn:hover {
+  color: #000000 !important;
+}
+
+/* =========================================================================
+   RESPONSIVE DESIGN SYSTEM: LAPTOPS TO 24"/27"+ MONITORS
+   (Supports Dell/Lenovo/HP/Mac Laptops 1024px-1366px up to 24"/27"+ QHD/4K)
+   ========================================================================= */
+
+/* 1. Laptops (1024px to 1366px - Dell, Lenovo, HP 1366x768 & scaled 1080p) */
+@media (max-width: 1366px) {
+  .wsu-layout {
+    min-width: 1000px;
+  }
+
+  .wsu-header {
+    padding: 8px 16px;
+    gap: 12px;
+    min-height: 54px;
+    grid-template-columns: minmax(auto, 1fr) auto minmax(auto, 1fr);
+  }
+
+  .wsu-header-left {
+    gap: 10px;
+  }
+
+  .wsu-header-logo {
+    height: 26px;
+  }
+
+  .wsu-header-title {
+    font-size: 0.92rem;
+  }
+
+  .wsu-header-center button,
+  .wsu-header-center .wsu-btn-primary {
+    padding: 5px 12px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .wsu-header-right {
+    gap: 8px;
+    font-size: 0.75rem;
+  }
+
+  .wsu-header-user {
+    font-size: 0.75rem;
+  }
+
+  .wsu-header-session-timer {
+    font-size: 0.70rem;
+  }
+
+  .wsu-header-link {
+    font-size: 0.75rem;
+  }
+
+  .wsu-sidebar {
+    width: 220px;
+    padding: 12px 8px;
+    gap: 10px;
+  }
+
+  .wsu-sidebar-heading {
+    font-size: 0.78rem;
+  }
+
+  .wsu-sidebar-item {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+  }
+
+  .wsu-content {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  .wsu-card {
+    padding: 14px 16px;
+  }
+
+  .wsu-card-title {
+    font-size: 1.08rem;
+    margin-bottom: 12px;
+  }
+
+  .wsu-form-stacked {
+    max-width: 100%;
+  }
+
+  .wsu-login-notice {
+    font-size: 0.82rem;
+  }
+}
+
+/* 2. Standard Laptops & Standard Monitors (1367px to 1680px) */
+@media (min-width: 1367px) and (max-width: 1680px) {
+  .wsu-header {
+    padding: 10px 20px;
+    gap: 16px;
+    min-height: 58px;
+  }
+
+  .wsu-sidebar {
+    width: 240px;
+  }
+
+  .wsu-content {
+    padding: 20px 28px;
+  }
+
+  .wsu-form-stacked {
+    max-width: 820px;
+  }
+}
+
+/* 3. Large Monitors (24", 27", 32"+ Full HD, QHD 2560x1440, 4K: 1681px and above) */
+@media (min-width: 1681px) {
+  .wsu-header {
+    padding: 14px 32px;
+    min-height: 66px;
+    gap: 24px;
+  }
+
+  .wsu-header-logo {
+    height: 36px;
+  }
+
+  .wsu-header-title {
+    font-size: 1.15rem;
+  }
+
+  .wsu-header-badge {
+    font-size: 0.68rem;
+    padding: 3px 9px;
+  }
+
+  .wsu-header-center button,
+  .wsu-header-center .wsu-btn-primary {
+    padding: 8px 22px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .wsu-header-right {
+    gap: 16px;
+    font-size: 0.84rem;
+  }
+
+  .wsu-header-user {
+    font-size: 0.84rem;
+  }
+
+  .wsu-header-session-timer {
+    font-size: 0.78rem;
+  }
+
+  .wsu-header-link {
+    font-size: 0.84rem;
+  }
+
+  .wsu-sidebar {
+    width: 260px;
+    padding: 20px 14px;
+    gap: 16px;
+  }
+
+  .wsu-sidebar-heading {
+    font-size: 0.88rem;
+    padding: 4px 10px;
+  }
+
+  .wsu-sidebar-item {
+    font-size: 0.84rem;
+    padding: 6px 10px;
+  }
+
+  .wsu-content {
+    padding: 28px 40px;
+    gap: 28px;
+  }
+
+  .wsu-card {
+    padding: 22px 28px;
+  }
+
+  .wsu-card-title {
+    font-size: 1.28rem;
+  }
+
+  .wsu-form-stacked {
+    max-width: 920px;
+  }
+}
